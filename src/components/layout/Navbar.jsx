@@ -9,7 +9,7 @@ import akademiyaLogo from '../../../3.webp';
 import './Navbar.css';
 
 export default function Navbar() {
-  const { isAuthenticated, user, logout } = useAuth();
+  const { isAuthenticated, isLoading, authCheckError, user, logout, refreshUser } = useAuth();
   const { notifySuccess, notifyError } = useNotification();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -223,8 +223,14 @@ export default function Navbar() {
             </button>
           </div>
 
-          {!isAuthenticated && (
-          <Button size="sm" onClick={() => { setMenuOpen(false); navigate('/login'); }}>
+          {!isAuthenticated && !isLoading && authCheckError && (
+            <Button size="sm" variant="secondary" onClick={refreshUser}>
+              Retry session check
+            </Button>
+          )}
+
+          {!isAuthenticated && !isLoading && !authCheckError && (
+            <Button size="sm" onClick={() => { setMenuOpen(false); navigate('/login'); }}>
               Log in
             </Button>
           )}

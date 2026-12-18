@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Play, ChevronLeft } from 'lucide-react';
 import { Card, Button, Loader } from '../../components/common';
-import { gameApi } from '../../api';
+import { gameApi, profileApi } from '../../api';
+import { useAuth } from '../../hooks/useAuth';
 import { useNotification } from '../../hooks/useNotification';
 import './Game.css';
 
@@ -14,6 +15,7 @@ const MODES = [
 
 export default function GameSetup() {
   const { notifyError } = useNotification();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const { mode } = useParams();
 
@@ -25,15 +27,93 @@ export default function GameSetup() {
   const [pageCounts, setPageCounts] = useState({});
   const [pagesPerSubject, setPagesPerSubject] = useState({});
   const [allPages, setAllPages] = useState(5);
+  const [maxAllPages, setMaxAllPages] = useState(0);
+  const [minAllPages, setMinAllPages] = useState(0);
+  const [isLoadingAllPages, setIsLoadingAllPages] = useState(false);
+  const [isLoadingPageCounts, setIsLoadingPageCounts] = useState(false);
   const [isLoadingSubjects, setIsLoadingSubjects] = useState(false);
   const [isStarting, setIsStarting] = useState(false);
 
   useEffect(() => {
     if (mode === 'all') return;
-    gameApi
-      .fetchSemesters()
-      .then(({ data }) => setSemesters(data))
-      .catch((err) => notifyError(err.message));
+    let isCurrent = true;
+
+    const loadSemesters = async () => {
+      try {
+        const [semesterResponse, profileResponse] = await Promise.all([
+          gameApi.fetchSemesters(),
+          user?.id ? profileApi.fetchProfile(user.id).catch(() => null) : Promise.resolve(null),
+        ]);
+        if (!isCurrent) return;
+
+        const availableSemesters = semesterResponse.data;
+        setSemesters(availableSemesters);
+
+        const preferredSemester = profileResponse?.data?.profile_info?.semester ?? user?.semester;
+        if (preferredSemester == null) return;
+
+        const preferredNumber = String(preferredSemester);
+        const matchingSemester = availableSemesters.find((semester) => {
+          const match = String(semester.name).match(/^\s*(?:semester\s*)?(\d+)\s*$/i);
+          return match?.[1] === preferredNumber;
+        });
+
+        if (matchingSemester) setSemesterId(String(matchingSemester.id));
+      } catch (err) {
+        if (isCurrent) notifyError(err.message);
+      }
+    };
+
+    loadSemesters();
+    return () => {
+      isCurrent = false;
+    };
+  }, [mode, notifyError, user?.id, user?.semester]);
+
+  useEffect(() => {
+    if (mode !== 'all') return;
+    let isCurrent = true;
+    setIsLoadingAllPages(true);
+
+    const loadAllPageCount = async () => {
+      try {
+        const { data: availableSemesters } = await gameApi.fetchSemesters();
+        const subjectResponses = await Promise.all(
+          availableSemesters.map((semester) => gameApi.fetchSubjects(semester.id))
+        );
+        const allSubjects = subjectResponses.flatMap(({ data }) => data);
+        if (!allSubjects.length) {
+          if (isCurrent) {
+            setMaxAllPages(0);
+            setMinAllPages(0);
+          }
+          return;
+        }
+
+        const { data: counts } = await gameApi.fetchPageCounts(
+          allSubjects.map((subject) => ({ subject_name: subject.name, id: subject.id }))
+        );
+        if (!isCurrent) return;
+
+        const totalAvailablePages = allSubjects.reduce(
+          (total, subject) => total + Number(counts[subject.name] || 0),
+          0
+        );
+        const minimumPages = allSubjects.length;
+        setMaxAllPages(totalAvailablePages);
+        setMinAllPages(minimumPages);
+        setAllPages((current) => Math.min(Math.max(current, minimumPages), totalAvailablePages || 1));
+      } catch (err) {
+        if (isCurrent) notifyError(err.message);
+      } finally {
+        if (isCurrent) setIsLoadingAllPages(false);
+      }
+    };
+
+    loadAllPageCount();
+    return () => {
+      isCurrent = false;
+    };
   }, [mode, notifyError]);
 
   useEffect(() => {
@@ -41,21 +121,54 @@ export default function GameSetup() {
       setSubjects([]);
       return;
     }
+    let isCurrent = true;
     setIsLoadingSubjects(true);
+    setSubjects([]);
+    setPageCounts({});
     gameApi
       .fetchSubjects(semesterId)
-      .then(({ data }) => setSubjects(data))
-      .catch((err) => notifyError(err.message))
-      .finally(() => setIsLoadingSubjects(false));
+      .then(({ data }) => {
+        if (isCurrent) setSubjects(data);
+      })
+      .catch((err) => {
+        if (isCurrent) notifyError(err.message);
+      })
+      .finally(() => {
+        if (isCurrent) setIsLoadingSubjects(false);
+      });
+    return () => {
+      isCurrent = false;
+    };
   }, [semesterId, notifyError]);
 
   useEffect(() => {
-    if (!subjects.length || mode === 'all') return;
+    if (!subjects.length || mode === 'all') {
+      setPageCounts({});
+      setIsLoadingPageCounts(false);
+      return;
+    }
+    let isCurrent = true;
+    setIsLoadingPageCounts(true);
     const subjectsPayload = subjects.map((s) => ({ subject_name: s.name, id: s.id }));
     gameApi
       .fetchPageCounts(subjectsPayload)
-      .then(({ data }) => setPageCounts(data))
-      .catch(() => {});
+      .then(({ data }) => {
+        if (!isCurrent) return;
+        setPageCounts(data);
+        setSelectedSubjectIds((selected) =>
+          selected.filter((id) => {
+            const subject = subjects.find((item) => item.id === id);
+            return subject && Number(data[subject.name]) > 0;
+          })
+        );
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (isCurrent) setIsLoadingPageCounts(false);
+      });
+    return () => {
+      isCurrent = false;
+    };
   }, [subjects, mode]);
 
   const toggleSubject = (id) => {
@@ -71,16 +184,27 @@ export default function GameSetup() {
       if (mode === 'select') {
         const subject = subjects.find((s) => s.id === selectedSubjectIds[0]);
         if (!subject) throw new Error('Pick a subject to start.');
+        const maxPages = Math.max(1, Number(pageCounts[subject.name] ?? 1));
         payload = {
           mode: 'select',
-          subject: { id: subject.id, pages: pagesPerSubject[subject.id] || 1 },
+          subject: {
+            id: subject.id,
+            pages: Math.min(pagesPerSubject[subject.id] ?? maxPages, maxPages),
+          },
           order,
         };
       } else if (mode === 'custom') {
         if (!selectedSubjectIds.length) throw new Error('Pick at least one subject.');
         payload = {
           mode: 'custom',
-          subjects: selectedSubjectIds.map((id) => ({ id, pages: pagesPerSubject[id] || 1 })),
+          subjects: selectedSubjectIds.map((id) => {
+            const subject = subjects.find((s) => s.id === id);
+            const maxPages = Math.max(1, Number(pageCounts[subject?.name] ?? 1));
+            return {
+              id,
+              pages: Math.min(pagesPerSubject[id] ?? maxPages, maxPages),
+            };
+          }),
           order,
         };
       } else {
@@ -126,7 +250,10 @@ export default function GameSetup() {
                 value={semesterId}
                 onChange={(e) => {
                   setSemesterId(e.target.value);
+                  setSubjects([]);
                   setSelectedSubjectIds([]);
+                  setPageCounts({});
+                  setPagesPerSubject({});
                 }}
               >
                 <option value="">Choose a semester</option>
@@ -142,34 +269,38 @@ export default function GameSetup() {
                   <Loader label="Loading subjects" />
                 ) : subjects.map((subject) => {
                 const checked = selectedSubjectIds.includes(subject.id);
-                const maxPages = pageCounts[subject.name] || 10;
+                const maxPages = Math.max(0, Number(pageCounts[subject.name] ?? 1));
                 return (
                   <div key={subject.id} className="ak-subject-row">
                     <input
                       type={mode === 'select' ? 'radio' : 'checkbox'}
                       name="subject"
                       checked={checked}
+                      disabled={isLoadingPageCounts || maxPages === 0}
                       onChange={() =>
                         mode === 'select' ? setSelectedSubjectIds([subject.id]) : toggleSubject(subject.id)
                       }
                     />
                     <span className="ak-subject-row__name">{subject.name}</span>
-                    {checked && (
+                    {checked && maxPages > 0 && (
                       <div className="ak-game-setup__subject-pages">
                         <label htmlFor={`pages-${subject.id}`}>Pages</label>
-                        <input
+                        <select
                           id={`pages-${subject.id}`}
-                          type="number"
-                          min={1}
-                          max={maxPages}
-                          value={pagesPerSubject[subject.id] || 1}
+                          className="ak-field__input"
+                          value={Math.min(pagesPerSubject[subject.id] ?? maxPages, maxPages)}
+                          disabled={isLoadingPageCounts}
                           onChange={(e) =>
                             setPagesPerSubject((prev) => ({ ...prev, [subject.id]: Number(e.target.value) }))
                           }
-                          className="ak-field__input"
-                        />
+                        >
+                          {Array.from({ length: maxPages }, (_, index) => index + 1).map((pageCount) => (
+                            <option key={pageCount} value={pageCount}>{pageCount}</option>
+                          ))}
+                        </select>
                       </div>
                     )}
+                    {checked && maxPages === 0 && <span className="text-muted">No pages available</span>}
                   </div>
                 );
                 })}
@@ -181,14 +312,24 @@ export default function GameSetup() {
         {mode === 'all' && (
           <div className="ak-game-setup__field-row">
             <label className="ak-field__label" htmlFor="all-pages">Pages</label>
-            <input
+            <select
               id="all-pages"
-              type="number"
-              min={1}
               className="ak-field__input"
-              value={allPages}
+              value={Math.min(allPages, maxAllPages || 1)}
+              disabled={isLoadingAllPages || maxAllPages < minAllPages}
               onChange={(e) => setAllPages(Number(e.target.value))}
-            />
+            >
+              {Array.from({ length: maxAllPages }, (_, index) => index + 1).map((pageCount) => (
+                <option key={pageCount} value={pageCount} disabled={pageCount < minAllPages}>
+                  {pageCount}
+                </option>
+              ))}
+            </select>
+            {minAllPages > 1 && maxAllPages >= minAllPages && (
+              <span className="ak-game-setup__field-hint">
+                Select at least {minAllPages} pages to include every subject.
+              </span>
+            )}
           </div>
         )}
 
@@ -211,6 +352,7 @@ export default function GameSetup() {
           fullWidth
           icon={<Play size={20} />}
           isLoading={isStarting}
+          disabled={mode === 'all' && (isLoadingAllPages || maxAllPages < minAllPages)}
           onClick={handleStart}
         >
           Start

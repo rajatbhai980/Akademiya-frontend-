@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Trophy, Gamepad2 } from 'lucide-react';
+import { Trophy, Gamepad2, Eye } from 'lucide-react';
 import { Card, Button } from '../../components/common';
 import './Game.css';
 
@@ -9,6 +9,7 @@ export default function GameResults() {
 
   const correct = state?.correct ?? 0;
   const attempted = state?.attempted ?? 0;
+  const reviewQuestions = state?.reviewQuestions ?? [];
   const ratio = attempted ? Math.round((correct / attempted) * 100) : 0;
 
   return (
@@ -36,10 +37,20 @@ export default function GameResults() {
       </div>
 
       <div className="ak-results__actions">
+        {reviewQuestions.length > 0 && (
+          <Button
+            variant="secondary"
+            icon={<Eye size={18} />}
+            onClick={() => navigate('/play/results/answers', { state: { results: state } })}
+          >
+            View correct answers
+          </Button>
+        )}
         <Button icon={<Gamepad2 size={18} />} onClick={() => navigate('/')}>
           Choose a mode
         </Button>
       </div>
+
     </div>
   );
 }

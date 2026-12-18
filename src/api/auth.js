@@ -1,9 +1,6 @@
 import axiosClient from './axiosClient';
 import { fetchCsrfToken } from './csrf';
 
-/** Initialize CSRF protection. Must be called before any authenticated/state-changing call. */
-export const fetchCsrfCookie = () => axiosClient.get('/users/csrf/');
-
 /** Request an OTP be emailed to the given address. */
 export const requestOtp = (email) => axiosClient.post('/users/otp_request/', { email });
 

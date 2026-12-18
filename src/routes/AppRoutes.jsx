@@ -9,6 +9,7 @@ import EditProfile from '../pages/profile/EditProfile';
 import GameSetup from '../pages/game/GameSetup';
 import GamePlay from '../pages/game/GamePlay';
 import GameResults from '../pages/game/GameResults';
+import GameAnswerReview from '../pages/game/GameAnswerReview';
 import Leaderboard from '../pages/leaderboard/Leaderboard';
 import Store from '../pages/store/Store';
 import AdminTool from '../pages/admin/AdminTool';
@@ -32,6 +33,7 @@ export default function AppRoutes() {
         <Route path="/play/setup/:mode" element={<GameSetup />} />
         <Route path="/play/session/:sessionId" element={<GamePlay />} />
         <Route path="/play/results" element={<GameResults />} />
+        <Route path="/play/results/answers" element={<GameAnswerReview />} />
 
         {/* Authenticated-only */}
         <Route element={<ProtectedRoute />}>

@@ -36,6 +36,12 @@
 
 .ak-game-setup__field-row .ak-field__label { margin: 0; }
 
+.ak-game-setup__field-hint {
+  grid-column: 2;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
 .ak-game-setup__subjects {
   padding-top: 4px;
   border-top: 1px solid var(--color-border);
@@ -239,8 +245,109 @@
 .ak-results__actions {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-5);
+}
+
+.ak-answer-review {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-6) 0 var(--space-8);
+}
+
+.ak-answer-review__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ak-answer-review__count {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.ak-answer-review__progress {
+  height: 8px;
+  margin: var(--space-4) 0 var(--space-6);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+}
+
+.ak-answer-review__progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: width var(--duration-base) var(--ease-standard);
+}
+
+.ak-answer-review__title {
+  margin-bottom: var(--space-4);
+}
+
+.ak-answer-review__controls {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.ak-results__review {
+  margin-top: var(--space-7);
+  text-align: left;
+}
+
+.ak-results__review > h2 {
+  margin-bottom: var(--space-4);
+  text-align: center;
+}
+
+.ak-results__review-question {
+  margin-bottom: var(--space-4);
+}
+
+.ak-results__review-number {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.ak-results__review-answers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ak-results__review-answer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 14px 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 13px;
+  background: var(--color-surface);
+}
+
+.ak-results__review-answer--correct {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.ak-results__review-correct-label {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 4px;
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-sm);
 }
 
 @media (max-width: 600px) {

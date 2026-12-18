@@ -17,6 +17,7 @@ export default function GamePlay() {
   const [pageIndex, setPageIndex] = useState(0);
   const [pageDetail, setPageDetail] = useState(null);
   const [selectedAnswers, setSelectedAnswers] = useState({}); // { questionId: answerId }
+  const [reviewQuestions, setReviewQuestions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [totals, setTotals] = useState({ correct: 0, attempted: 0 });
@@ -54,6 +55,15 @@ export default function GamePlay() {
     try {
       const answers = Object.values(selectedAnswers).map((answer_id) => ({ answer_id }));
       const { data } = await gameApi.submitAnswer(sessionId, answers);
+      const pageReviewQuestions = (pageDetail?.questions || []).map((question) => ({
+        description: question.description,
+        answers: question.answers.map((answer) => ({
+          id: answer.id,
+          description: answer.description,
+          correct: answer.correct,
+        })),
+      }));
+      setReviewQuestions((previous) => [...previous, ...pageReviewQuestions]);
       setTotals((t) => ({
         correct: t.correct + (data.correct_answers || 0),
         attempted: t.attempted + (pageDetail?.questions?.length || 0),
@@ -73,6 +83,7 @@ export default function GamePlay() {
           state: {
             correct: totals.correct + (data.correct_answers || 0),
             attempted: totals.attempted + (pageDetail?.questions?.length || 0),
+            reviewQuestions: [...reviewQuestions, ...pageReviewQuestions],
           },
         });
       }
