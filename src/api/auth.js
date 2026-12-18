@@ -25,7 +25,8 @@ export const logout = async () => {
 
 /** Log in with a Google ID token via allauth headless. */
 export const googleLogin = async (idToken) => {
-  await axiosClient.post('/_allauth/browser/v1/auth/provider/token', {
+  await fetchCsrfToken(axiosClient);
+  await axiosClient.post('/users/_allauth/browser/v1/auth/provider/token', {
     provider: 'google',
     process: 'login',
     token: {
@@ -33,6 +34,6 @@ export const googleLogin = async (idToken) => {
       id_token: idToken,
     },
   });
-  await fetchCsrfToken(axiosClient);   // refresh CSRF after login
-  return fetchCurrentUser();           // same { data: { user } } shape as your OTP flow
+  await fetchCsrfToken(axiosClient); // refresh CSRF after login
+  return fetchCurrentUser(); // normalize to the same user shape as OTP login
 };

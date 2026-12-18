@@ -59,6 +59,25 @@ export default function Login() {
     }
   };
 
+  const handleGoogleLogin = async ({ credential }) => {
+    if (!credential) {
+      notifyError('Google did not return a sign-in credential. Please try again.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const { data } = await authApi.googleLogin(credential);
+      login(data.user);
+      notifySuccess('Welcome to Akademiya!');
+      navigate(redirectTo, { replace: true });
+    } catch (err) {
+      notifyError(err.message || 'Google sign-in failed. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <div className="ak-auth">
       <Card className="ak-auth__card fade-in">
@@ -104,7 +123,10 @@ export default function Login() {
           </form>
         )}
 
-        <GoogleButton/>
+        <GoogleButton
+          onSuccess={handleGoogleLogin}
+          onError={() => notifyError('Google sign-in failed. Please try again.')}
+        />
 
         <div className="ak-auth__footer">
           {step === 'otp' ? (
