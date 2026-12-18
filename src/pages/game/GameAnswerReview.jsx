@@ -47,9 +47,14 @@ export default function GameAnswerReview() {
         />
       </div>
 
-      <h1 className="ak-answer-review__title">
-        Correct answers{currentPage.subject ? ` · ${currentPage.subject}` : ''}
-      </h1>
+      <h1 className="ak-answer-review__title">Correct answers</h1>
+      {(currentPage.subject || currentPage.year) && (
+        <p className="text-muted">
+          {currentPage.subject}
+          {currentPage.subject && currentPage.year && ' | '}
+          {currentPage.year && `Year ${currentPage.year}`}
+        </p>
+      )}
       {currentPage.questions.map((question, questionIndex) => (
         <Card key={`${currentIndex}-${questionIndex}`} className="ak-results__review-question">
           <p className="ak-question__text">

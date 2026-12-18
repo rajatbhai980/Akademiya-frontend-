@@ -65,6 +65,7 @@ export default function GamePlay() {
       }));
       const pageReview = {
         subject: pageDetail?.subject?.name,
+        year: pageDetail?.year ? String(pageDetail.year).slice(0, 4) : null,
         questions: pageReviewQuestions,
       };
       setReviewPages((previous) => [...previous, pageReview]);
@@ -116,7 +117,10 @@ export default function GamePlay() {
         <span>
           Page {pageIndex + 1} of {pages.length}
         </span>
-        <span>{pageDetail?.subject?.name}</span>
+        <span>
+          {pageDetail?.subject?.name}
+          {pageDetail?.year && ` | ${String(pageDetail.year).slice(0, 4)}`}
+        </span>
       </div>
       <div className="ak-play__progress-bar">
         <div
