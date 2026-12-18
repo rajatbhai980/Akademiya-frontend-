@@ -27,9 +27,6 @@ export default function Leaderboard() {
       <h1 style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <Trophy size={28} style={{ color: 'var(--color-primary)' }} /> Leaderboard
       </h1>
-      <p className="text-muted" style={{ marginBottom: 24 }}>
-        Top 10 scholars by level.
-      </p>
 
       {scholars.length === 0 ? (
         <EmptyState title="No rankings yet" description="Play a quiz to be the first on the board." />

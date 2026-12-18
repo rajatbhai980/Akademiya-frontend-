@@ -46,9 +46,6 @@ export default function Store() {
       <h1 style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <Gem size={26} style={{ color: 'var(--color-primary)' }} /> Store
       </h1>
-      <p className="text-muted" style={{ marginBottom: 24 }}>
-        Spend the gems you've earned playing quizzes.
-      </p>
 
       <Card className="ak-store__card">
         <div className="ak-store__header">

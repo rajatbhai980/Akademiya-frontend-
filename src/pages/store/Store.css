@@ -4,6 +4,8 @@
   padding: var(--space-6) 0 var(--space-8);
 }
 
+.ak-store > h1 { margin-bottom: 24px; }
+
 .ak-store__header {
   display: flex;
   align-items: center;

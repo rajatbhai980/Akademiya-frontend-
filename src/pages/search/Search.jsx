@@ -20,6 +20,7 @@ export default function Search() {
   const [hasNext, setHasNext] = useState(false);
   const [hasPrev, setHasPrev] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const totalPages = Math.ceil(count / 2);
 
   useEffect(() => {
     setDraft(activeQuery);
@@ -112,15 +113,36 @@ export default function Search() {
             ))}
           </div>
 
-          <div className="ak-search__pagination">
-            <button disabled={!hasPrev} onClick={() => goToPage(page - 1)} aria-label="Previous page">
-              <ChevronLeft size={18} />
-            </button>
-            <span>Page {page}</span>
-            <button disabled={!hasNext} onClick={() => goToPage(page + 1)} aria-label="Next page">
-              <ChevronRight size={18} />
-            </button>
-          </div>
+          {totalPages > 1 && (
+            <nav className="ak-search__pagination" aria-label="Search results pages">
+              <button
+                className="ak-search__pagination-direction"
+                disabled={!hasPrev}
+                onClick={() => goToPage(page - 1)}
+                aria-label="Previous page"
+              >
+                <ChevronLeft size={15} /> Back
+              </button>
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+                <button
+                  key={pageNumber}
+                  className={`ak-search__pagination-number ${pageNumber === page ? 'is-active' : ''}`}
+                  aria-current={pageNumber === page ? 'page' : undefined}
+                  onClick={() => goToPage(pageNumber)}
+                >
+                  {pageNumber}
+                </button>
+              ))}
+              <button
+                className="ak-search__pagination-direction"
+                disabled={!hasNext}
+                onClick={() => goToPage(page + 1)}
+                aria-label="Next page"
+              >
+                Next <ChevronRight size={15} />
+              </button>
+            </nav>
+          )}
         </>
       )}
     </div>

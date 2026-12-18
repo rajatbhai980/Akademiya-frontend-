@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Trophy, RotateCcw, Home } from 'lucide-react';
+import { Trophy, Gamepad2 } from 'lucide-react';
 import { Card, Button } from '../../components/common';
 import './Game.css';
 
@@ -36,11 +36,8 @@ export default function GameResults() {
       </div>
 
       <div className="ak-results__actions">
-        <Button icon={<RotateCcw size={18} />} onClick={() => navigate('/play')}>
-          Play again
-        </Button>
-        <Button variant="ghost" icon={<Home size={18} />} onClick={() => navigate('/')}>
-          Go home
+        <Button icon={<Gamepad2 size={18} />} onClick={() => navigate('/')}>
+          Choose a mode
         </Button>
       </div>
     </div>

@@ -90,7 +90,7 @@ export default function GamePlay() {
       <EmptyState
         title="No questions found"
         description="This session has no question pages. Try starting a new quiz."
-        action={<Button onClick={() => navigate('/play')}>Back to setup</Button>}
+        action={<Button onClick={() => navigate('/')}>Choose a mode</Button>}
       />
     );
   }

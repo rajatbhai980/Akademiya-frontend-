@@ -4,7 +4,7 @@
   justify-content: center;
   gap: var(--space-2);
   font-family: var(--font-family);
-  font-weight: 500;
+  font-weight: 650;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   cursor: pointer;
@@ -47,11 +47,12 @@
 .ak-btn--primary {
   background: var(--color-primary);
   color: var(--color-text-inverse);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 3px 8px rgba(27, 91, 57, .16);
 }
 .ak-btn--primary:hover:not(:disabled) {
-  background: var(--color-primary-dark);
-  box-shadow: var(--shadow-md);
+  background: var(--color-primary-hover);
+  box-shadow: 0 7px 18px rgba(27, 91, 57, .22);
+  transform: translateY(-1px);
 }
 
 .ak-btn--secondary {
@@ -84,6 +85,8 @@
   display: inline-flex;
   align-items: center;
 }
+
+.ak-btn:focus-visible { outline-offset: 3px; }
 
 .ak-btn__spinner {
   width: 14px;

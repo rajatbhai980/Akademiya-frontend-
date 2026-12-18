@@ -1,8 +1,75 @@
 .ak-game-setup {
-  max-width: 640px;
+  max-width: 680px;
   margin: 0 auto;
-  padding: var(--space-6) 0 var(--space-8);
+  padding: 0 0 var(--space-8);
 }
+
+.ak-game-setup__heading {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ak-game-setup__title {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  text-align: center;
+}
+
+.ak-game-setup__heading-spacer { width: 48px; height: 48px; }
+
+.ak-game-setup__options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(18px, 4vw, 28px);
+}
+
+.ak-game-setup__field-row {
+  display: grid;
+  grid-template-columns: minmax(105px, .55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.ak-game-setup__field-row .ak-field__label { margin: 0; }
+
+.ak-game-setup__subjects {
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border);
+}
+
+.ak-game-setup__subject-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.ak-game-setup__subject-pages .ak-field__input { width: 76px; }
+.ak-game-setup__start { margin-top: 4px; }
+
+.ak-game-setup__back {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-items: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--duration-base) var(--ease-standard), background var(--duration-base) var(--ease-standard);
+}
+
+.ak-game-setup__back:hover { border-color: var(--color-primary-light); background: var(--color-primary-tint); }
 
 .ak-game-setup__modes {
   display: grid;
@@ -15,6 +82,10 @@
   text-align: center;
   cursor: pointer;
   border-width: 2px;
+  min-height: 116px;
+  display: grid;
+  place-content: center;
+  gap: 4px;
 }
 
 .ak-mode-card--active {
@@ -43,7 +114,7 @@
 .ak-play {
   max-width: 720px;
   margin: 0 auto;
-  padding: var(--space-6) 0 var(--space-8);
+  padding: clamp(24px, 5vw, 56px) 0 var(--space-8);
 }
 
 .ak-play__progress {
@@ -56,7 +127,7 @@
 }
 
 .ak-play__progress-bar {
-  height: 6px;
+  height: 8px;
   background: var(--color-surface-alt);
   border-radius: var(--radius-pill);
   overflow: hidden;
@@ -71,9 +142,10 @@
 }
 
 .ak-question__text {
-  font-size: var(--font-size-lg);
-  font-weight: 600;
-  margin-bottom: var(--space-2);
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+  line-height: 1.4;
 }
 
 .ak-question__hint {
@@ -93,9 +165,9 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-4);
+  padding: 16px 18px;
   border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: 13px;
   cursor: pointer;
   background: var(--color-surface);
   transition: border-color var(--duration-base) var(--ease-standard),
@@ -147,6 +219,9 @@
   text-align: center;
 }
 
+.ak-results > h1 { margin-top: 16px; }
+.ak-results__stats > div { padding: 18px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+
 .ak-results__score {
   font-size: 3rem;
   font-weight: 800;
@@ -172,4 +247,8 @@
   .ak-game-setup__modes {
     grid-template-columns: 1fr;
   }
+
+  .ak-game-setup__field-row { grid-template-columns: 90px minmax(0, 1fr); gap: 10px; }
+  .ak-subject-row { gap: 8px; }
+  .ak-game-setup__subject-pages { gap: 5px; }
 }

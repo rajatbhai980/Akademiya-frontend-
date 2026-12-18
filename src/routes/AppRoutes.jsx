@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import ProtectedRoute from '../components/layout/ProtectedRoute';
 
@@ -28,7 +28,8 @@ export default function AppRoutes() {
         <Route path="/profile/:pk" element={<Profile />} />
 
         {/* Guest-playable game flow; results/perf sync happen only when authenticated */}
-        <Route path="/play" element={<GameSetup />} />
+        <Route path="/play" element={<Navigate to="/" replace />} />
+        <Route path="/play/setup/:mode" element={<GameSetup />} />
         <Route path="/play/session/:sessionId" element={<GamePlay />} />
         <Route path="/play/results" element={<GameResults />} />
 
