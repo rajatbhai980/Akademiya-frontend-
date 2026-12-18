@@ -51,7 +51,10 @@ export default function Profile() {
           alt={info.username}
         />
         <header className="ak-profile__header">
-          <h1 className="ak-profile__name">{info.username}</h1>
+          <div className="ak-profile__name-row">
+            <h1 className="ak-profile__name">{info.username}</h1>
+            {info.is_staff && <Badge tone="admin">Administrator</Badge>}
+          </div>
           <div className="ak-profile__social-stats" aria-label="Community counts">
             <div className="ak-profile__social-stat">
               <span>Followers</span>
@@ -66,7 +69,6 @@ export default function Profile() {
           <div className="ak-profile__badges">
             {info.semester && <Badge tone="primary">Semester {info.semester}</Badge>}
             {info.subscribed && <Badge tone="success">Subscribed</Badge>}
-            {info.is_staff && <Badge tone="neutral">Staff</Badge>}
           </div>
         </header>
       </div>

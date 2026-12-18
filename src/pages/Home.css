@@ -58,14 +58,6 @@
   color: var(--color-primary);
 }
 
-.ak-home__mode-arrow {
-  margin-left: auto;
-  color: var(--color-text-muted);
-  transition: color var(--duration-base) var(--ease-standard);
-}
-
-.ak-home__mode:hover .ak-home__mode-arrow { color: var(--color-primary); }
-
 @media (max-width: 600px) {
   .ak-home { min-height: 60vh; padding-top: 28px; }
   .ak-home__mode { min-height: 68px; }

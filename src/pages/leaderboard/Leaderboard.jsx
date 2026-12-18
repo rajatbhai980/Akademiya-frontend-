@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Trophy, Medal } from 'lucide-react';
-import { Card, Loader, EmptyState } from '../../components/common';
+import { Card, Loader, EmptyState, Badge } from '../../components/common';
 import { leaderboardApi } from '../../api';
 import { useNotification } from '../../hooks/useNotification';
 import { useNavigate } from 'react-router-dom';
@@ -54,8 +54,13 @@ export default function Leaderboard() {
                 </div>
               )}
 
-              <span className="ak-leaderboard__name">{s.username}</span>
-              <span className="ak-leaderboard__level">Level {s.level}</span>
+              <div className="ak-leaderboard__identity">
+                <span className="ak-leaderboard__name">{s.username}</span>
+              </div>
+              <div className="ak-leaderboard__ranking">
+                {s.is_staff && <Badge tone="admin">Administrator</Badge>}
+                <span className="ak-leaderboard__level">Level {s.level}</span>
+              </div>
             </div>
           ))}
         </Card>

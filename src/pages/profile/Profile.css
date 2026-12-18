@@ -43,6 +43,13 @@
   font-weight: 750;
 }
 
+.ak-profile__name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .ak-profile__social-stats {
   display: flex;
   gap: 8px;

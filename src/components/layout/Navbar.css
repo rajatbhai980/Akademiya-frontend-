@@ -25,14 +25,11 @@
   gap: 9px;
 }
 
-.ak-navbar__brand::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 4px 4px 4px 1px;
-  background: var(--color-primary);
-  box-shadow: 4px 4px 0 #d8b653;
-  transform: rotate(-12deg);
+.ak-navbar__brand-logo {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  object-fit: contain;
 }
 
 .ak-navbar__links {

@@ -103,7 +103,11 @@ export default function Search() {
                   alt={scholar.username}
                 />
                 <div>
-                  <div className="ak-search__username">{scholar.username}</div>
+                  <div className="ak-search__user-line">
+                    <span className="ak-search__username">{scholar.username}</span>
+                    {scholar.is_staff && <Badge tone="admin">Administrator</Badge>}
+                    <span className="ak-search__level">Level {scholar.level}</span>
+                  </div>
                   <div className="ak-search__meta">
                     {scholar.semester && <span>Semester {scholar.semester}</span>}
                     {scholar.subscribed && <Badge tone="success">Subscribed</Badge>}

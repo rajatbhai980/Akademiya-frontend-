@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="ak-footer">
       <div className="page-container ak-footer__inner">
         <span>© {new Date().getFullYear()} Akademiya</span>
-        <span className="text-muted">Learn. Play. Level up.</span>
+        <span className="text-muted">Learning ≠ Suffering</span>
       </div>
     </footer>
   );

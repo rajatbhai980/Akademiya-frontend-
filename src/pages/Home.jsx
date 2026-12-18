@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, BookOpen, Globe, Layers } from 'lucide-react';
+import { BookOpen, Globe, Layers } from 'lucide-react';
 import './Home.css';
 
 const MODES = [
@@ -24,7 +24,6 @@ export default function Home() {
             >
               <span className="ak-home__mode-icon"><Icon size={21} /></span>
               <span>{label}</span>
-              <ArrowRight className="ak-home__mode-arrow" size={19} />
             </button>
           ))}
         </div>

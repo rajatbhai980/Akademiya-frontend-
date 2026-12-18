@@ -25,6 +25,10 @@
   background: #fbeaea;
   color: var(--color-error);
 }
+.ak-badge--admin {
+  background: #f5edcf;
+  color: #765b12;
+}
 
 .ak-badge__icon {
   display: inline-flex;

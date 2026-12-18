@@ -5,6 +5,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { useNotification } from '../../hooks/useNotification';
 import { profileApi } from '../../api';
 import Button from '../common/Button';
+import akademiyaLogo from '../../../3.webp';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -80,7 +81,8 @@ export default function Navbar() {
     <header className="ak-navbar">
       <div className="ak-navbar__inner page-container">
         <NavLink to="/" className="ak-navbar__brand">
-          Akademiya
+          <img className="ak-navbar__brand-logo" src={akademiyaLogo} alt="" />
+          <span>Akademiya</span>
         </NavLink>
 
         {/* Desktop search — hidden inside the dropdown breakpoint */}

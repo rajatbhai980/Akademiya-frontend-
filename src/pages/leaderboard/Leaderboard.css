@@ -48,15 +48,33 @@
   color: #b08d57;
 }
 
-.ak-leaderboard__name {
+.ak-leaderboard__identity {
+  display: flex;
+  min-width: 0;
   flex: 1;
+  align-items: center;
+  gap: 8px;
+}
+
+.ak-leaderboard__name {
+  min-width: 0;
+  overflow: hidden;
   font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ak-leaderboard__level {
   color: var(--color-primary-dark);
   font-weight: 600;
   font-size: var(--font-size-sm);
+}
+
+.ak-leaderboard__ranking {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
 }
 
 .ak-leaderboard__avatar {
