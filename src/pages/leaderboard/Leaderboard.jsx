@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Trophy, Medal } from 'lucide-react';
-import { Card, Loader, EmptyState } from '../../components/common';
+import { Card, Loader, EmptyState, Badge } from '../../components/common';
 import { leaderboardApi } from '../../api';
 import { useNotification } from '../../hooks/useNotification';
 import { useNavigate } from 'react-router-dom';
@@ -27,9 +27,6 @@ export default function Leaderboard() {
       <h1 style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <Trophy size={28} style={{ color: 'var(--color-primary)' }} /> Leaderboard
       </h1>
-      <p className="text-muted" style={{ marginBottom: 24 }}>
-        Top 10 scholars by level.
-      </p>
 
       {scholars.length === 0 ? (
         <EmptyState title="No rankings yet" description="Play a quiz to be the first on the board." />
@@ -57,8 +54,13 @@ export default function Leaderboard() {
                 </div>
               )}
 
-              <span className="ak-leaderboard__name">{s.username}</span>
-              <span className="ak-leaderboard__level">Level {s.level}</span>
+              <div className="ak-leaderboard__identity">
+                <span className="ak-leaderboard__name">{s.username}</span>
+              </div>
+              <div className="ak-leaderboard__ranking">
+                {s.is_staff && <Badge tone="admin">Administrator</Badge>}
+                <span className="ak-leaderboard__level">Level {s.level}</span>
+              </div>
             </div>
           ))}
         </Card>

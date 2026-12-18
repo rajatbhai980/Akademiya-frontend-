@@ -1,42 +1,37 @@
-/*
-  Akademiya theme tokens.
-  Change colors here — nothing else in the app should hardcode a color.
-*/
+/* Akademiya's shared visual system. */
 :root {
-  /* Brand */
-  --color-primary: #545454;
-  --color-primary-hover: #3D3D3D;
-  --color-primary-dark: #252525;
-  --color-secondary: #7D7D7D;
-  --color-tint: #F5F5F5;
+  --color-primary: #2d7a55;
+  --color-primary-hover: #246545;
+  --color-primary-dark: #174b36;
+  --color-primary-light: #71b78c;
+  --color-primary-tint: #e9f4ec;
+  --color-primary-tint-2: #d8eadc;
+  --color-secondary: #e9b949;
+  --color-tint: #f1f4ed;
 
-  /* Neutrals */
-  --color-bg: #ffffff;
+  --color-bg: #f5f6f1;
   --color-surface: #ffffff;
-  --color-surface-alt: #F7F7F7;
-  --color-border: #DEDEDE;
-  --color-text: #252525;
-  --color-text-muted: #7D7D7D;
+  --color-surface-alt: #f8faf7;
+  --color-surface-muted: #eef2ed;
+  --color-border: #e1e8e0;
+  --color-text: #1e2b24;
+  --color-text-muted: #718078;
   --color-text-inverse: #ffffff;
 
-  /* Feedback */
-  --color-success: #1f7a4d;
-  --color-error: #c53d3d;
+  --color-success: #21835a;
+  --color-error: #c74444;
   --color-warning: #b8860b;
-  --color-info: #545454;
+  --color-info: #3975a8;
 
-  /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(37, 37, 37, 0.06);
-  --shadow-md: 0 4px 14px rgba(37, 37, 37, 0.08);
-  --shadow-lg: 0 12px 32px rgba(37, 37, 37, 0.12);
+  --shadow-sm: 0 2px 8px rgba(26, 54, 37, .05);
+  --shadow-md: 0 10px 28px rgba(26, 54, 37, .09);
+  --shadow-lg: 0 24px 64px rgba(12, 35, 23, .2);
 
-  /* Radius */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
 
-  /* Spacing scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -46,33 +41,21 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* Typography */
-  --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
+  --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: .75rem;
+  --font-size-sm: .875rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.75rem;
   --font-size-2xl: 2.5rem;
 
-  /* Motion */
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-standard: cubic-bezier(.2, .7, .2, 1);
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 320ms;
 
-  /* Layout */
-  --header-height: 64px;
+  --header-height: 72px;
   --max-width: 1120px;
 }
 
-html{
-    scrollbar-gutter: stable; 
-}
-
-/* Palette reference from source image:
-   #252525 (near-black)  → --color-primary-dark, --color-text
-   #CFCFCF (light gray)  → --color-tint base (lightened toward white)
-   #7D7D7D (mid gray)    → --color-secondary, --color-text-muted
-   #545454 (dark gray)   → --color-primary
-*/
+html { scrollbar-gutter: stable; }

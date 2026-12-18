@@ -7,9 +7,7 @@ import { useNotification } from '../../hooks/useNotification';
 import './Store.css';
 
 const PERKS = [
-  'Unlimited quiz pages per session',
-  'Priority leaderboard badge',
-  'Early access to new subjects',
+  "You'll thank me later! I promise",
 ];
 
 export default function Store() {
@@ -46,10 +44,8 @@ export default function Store() {
       <h1 style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <Gem size={26} style={{ color: 'var(--color-primary)' }} /> Store
       </h1>
-      <p className="text-muted" style={{ marginBottom: 24 }}>
-        Spend the gems you've earned playing quizzes.
-      </p>
 
+      <div className="ak-store__grid">
       <Card className="ak-store__card">
         <div className="ak-store__header">
           <ShieldCheck size={32} style={{ color: 'var(--color-primary)' }} />
@@ -80,6 +76,7 @@ export default function Store() {
           )}
         </div>
       </Card>
+      </div>
     </div>
   );
 }
