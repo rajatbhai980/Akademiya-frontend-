@@ -38,6 +38,12 @@
   gap: var(--space-4);
 }
 
+.ak-auth__google {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
 .ak-auth__footer {
   margin-top: var(--space-5);
   text-align: center;

@@ -123,10 +123,12 @@ export default function Login() {
           </form>
         )}
 
-        <GoogleButton
-          onSuccess={handleGoogleLogin}
-          onError={() => notifyError('Google sign-in failed. Please try again.')}
-        />
+        <div className="ak-auth__google">
+          <GoogleButton
+            onSuccess={handleGoogleLogin}
+            onError={() => notifyError('Google sign-in failed. Please try again.')}
+          />
+        </div>
 
         <div className="ak-auth__footer">
           {step === 'otp' ? (
