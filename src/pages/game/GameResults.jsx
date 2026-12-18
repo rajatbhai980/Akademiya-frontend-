@@ -9,7 +9,7 @@ export default function GameResults() {
 
   const correct = state?.correct ?? 0;
   const attempted = state?.attempted ?? 0;
-  const reviewQuestions = state?.reviewQuestions ?? [];
+  const reviewPages = state?.reviewPages ?? [];
   const ratio = attempted ? Math.round((correct / attempted) * 100) : 0;
 
   return (
@@ -37,7 +37,7 @@ export default function GameResults() {
       </div>
 
       <div className="ak-results__actions">
-        {reviewQuestions.length > 0 && (
+        {reviewPages.length > 0 && (
           <Button
             variant="secondary"
             icon={<Eye size={18} />}
