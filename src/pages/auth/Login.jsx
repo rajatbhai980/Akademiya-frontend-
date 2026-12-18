@@ -5,6 +5,7 @@ import { Button, Input, Card } from '../../components/common';
 import { authApi } from '../../api';
 import { useAuth } from '../../hooks/useAuth';
 import { useNotification } from '../../hooks/useNotification';
+import GoogleButton from '../../components/auth/GoogleButton';
 import './Auth.css';
 
 export default function Login() {
@@ -102,6 +103,8 @@ export default function Login() {
             </Button>
           </form>
         )}
+
+        <GoogleButton/>
 
         <div className="ak-auth__footer">
           {step === 'otp' ? (
